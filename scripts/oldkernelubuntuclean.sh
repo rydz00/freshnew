@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 # Ubuntu Old Kernel Cleanup Utility

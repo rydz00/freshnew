@@ -45,7 +45,7 @@ load_config() {
     : "${AWS_PROFILE:?AWS_PROFILE not set in config}"
 
     export AWS_PROFILE
-    FULL_CYCLE_DAYS="${FULL_CYCLE_DAYS:-90}"
+    FULL_CYCLE_DAYS="${FULL_CYCLE_DAYS:-30}"
     STORAGE_CLASS="${STORAGE_CLASS:-GLACIER}"        # or DEEP_ARCHIVE
     COMPRESS="${COMPRESS:-zstd}"                      # zstd | gzip | none
     MIN_FREE_GB="${MIN_FREE_GB:-1}"                  # minimum free disk to keep after each archive
@@ -64,7 +64,7 @@ cmd_setup() {
     read -rp "S3 bucket name: " s3_bucket
     read -rp "S3 key prefix [backups/$(hostname)]: " s3_prefix; s3_prefix="${s3_prefix:-backups/$(hostname)}"
     read -rp "Directories to back up (space-separated): " -a backup_dirs
-    read -rp "Full backup cycle in days [180]: " cycle; cycle="${cycle:-180}"
+    read -rp "Full backup cycle in days [30]: " cycle; cycle="${cycle:-30}"
     read -rp "Storage class (GLACIER/DEEP_ARCHIVE) [GLACIER]: " storage; storage="${storage:-GLACIER}"
     read -rp "Compression (zstd/gzip/none) [zstd]: " compress; compress="${compress:-zstd}"
     read -rp "Minimum free disk to keep after each archive in GB [60]: " min_free; min_free="${min_free:-60}"
